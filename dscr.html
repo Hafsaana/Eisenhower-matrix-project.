@@ -1,0 +1,101 @@
+
+<style>
+  
+  body{
+ background-color: rgb(169, 173, 245);
+  }
+  
+    section {
+      max-width: 800px;
+      margin: auto;
+      background: rgb(175, 247, 130);
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+.hamburger {
+  font-size: 2em;
+  cursor: pointer;
+  user-select: none;
+  position: fixed;
+  top: 15px;
+  right: 20px;
+  z-index: 1000;
+}
+
+
+.nav-hidden {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 200px;
+  height: 100vh;
+  background-color: #f4f6f8;
+  padding: 60px 20px;
+  box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+  flex-direction: column;
+}
+
+nav a {
+  display: block;
+  margin: 15px 0;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+</style>
+
+<div class="hamburger" onclick="toggleMenu()">☰</div>
+<nav id="navMenu" class="nav-hidden">
+  <a href="home.html">Eisenhower Matrix</a>
+  <a href="dscr.html">Discribtion</a>
+  <a href="about.html">About</a>
+  <a href="contnt.html">Contact</a>
+  <a href="singin.html">loging</a>
+  <a href="singup.html">singin</a>
+</nav>
+
+<section>
+<h1>Eisenhower Matrix</h1>
+
+<p>The Eisenhower Matrix is a time management tool that helps you prioritize tasks effectively. 
+It separates tasks based on their importance and urgency, allowing you to focus on what truly matters.</p>
+
+<h2>History</h2>
+<p>The concept is named after Dwight D. Eisenhower, the 34th President of the United States and a former General. 
+He noticed that not all urgent tasks are important and not all important tasks are urgent. 
+This observation led to the creation of the Eisenhower Matrix, widely used today in personal productivity and business management.</p>
+
+<h2>How to Use</h2>
+<ol>
+  <li>List all your tasks for the day or week.</li>
+  <li>Classify each task into one of the four categories:
+    <ul>
+      <li><b>Important & Urgent:</b> Do immediately.</li>
+      <li><b>Important & Not Urgent:</b> Schedule for later.</li>
+      <li><b>Not Important & Urgent:</b> Delegate if possible.</li>
+      <li><b>Not Important & Not Urgent:</b> Eliminate or ignore.</li>
+    </ul>
+  </li>
+  <li>Focus on important tasks first and minimize time spent on low-value activities.</li>
+  <li>Review your matrix regularly and adjust priorities as needed.</li>
+</ol>
+
+<p>Using the Eisenhower Matrix helps improve productivity, reduce stress, and make better decisions about how to spend your time.</p>
+</section>
+<script>
+function toggleMenu() {
+  const nav = document.getElementById("navMenu");
+  if (nav.style.display === "flex") {
+    nav.style.display = "none";
+  } else {
+    nav.style.display = "flex";
+  }
+}
+</script>

@@ -1,0 +1,313 @@
+
+  <title>Eisenhower Matrix</title>
+
+  <style>
+ 
+    .hamburger {
+      font-size: 2em;
+      cursor: pointer;
+      user-select: none;
+      position: fixed;
+      top: 15px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .nav-hidden {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 200px;
+      height: 100vh;
+      background-color: #f4f6f8;
+      padding: 60px 20px;
+      box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+      flex-direction: column;
+    }
+
+    nav a {
+      display: block;
+      margin: 15px 0;
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: #4e9ff0;
+      margin: 0;
+      padding: 40px;
+      color: #0d1721;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      letter-spacing: 0.5px;
+      color: white;
+    }
+
+    .matrix {
+      max-width: 900px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .box {
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      position: relative;
+      min-height: 260px;
+    }
+
+    .box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    details {
+      position: relative;
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 14px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 22px;
+      background: rgba(0,0,0,0.08);
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details p {
+      position: absolute;
+      right: 0;
+      top: 28px;
+      background: rgb(160, 146, 137);
+      padding: 10px 12px;
+      border-radius: 8px;
+      width: 220px;
+      font-size: 13px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      z-index: 10;
+    }
+
+    input.taskInput {
+      width: 70%;
+      padding: 5px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background-color: #2563eb;
+      color: white;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #1e40af;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 10px;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    li .task-text.completed {
+      text-decoration: line-through;
+      color: gray;
+    }
+
+    button.delete-btn {
+      background: #dc2626;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 2px 6px;
+      margin-left: 10px;
+    }
+
+    .do-now { border-left: 6px solid #b80808; }
+    .schedule { border-left: 6px solid #0e4bcf; }
+    .delegate { border-left: 6px solid #a75c07; }
+    .eliminate { border-left: 6px solid #03704d; }
+  </style>
+</head>
+
+<body>
+
+<h1>Eisenhower Matrix</h1>
+
+<div class="matrix">
+
+  <div class="box do-now">
+    <div class="box-header">
+      <span>Urgent & Important</span>
+      <details>
+        <summary>!</summary>
+        <p>Critical tasks that must be done immediately. Delay creates serious consequences.</p>
+      </details>
+    </div>
+    <input type="text" placeholder="Add a task..." class="taskInput" />
+    <button onclick="addTask(this)">Add</button>
+    <ul class="taskList"></ul>
+  </div>
+
+  <div class="box schedule">
+    <div class="box-header">
+      <span>Important, Not Urgent</span>
+      <details>
+        <summary>!</summary>
+        <p>Long-term value tasks. Schedule them before they become urgent.</p>
+      </details>
+    </div>
+    <input type="text" placeholder="Add a task..." class="taskInput" />
+    <button onclick="addTask(this)">Add</button>
+    <ul class="taskList"></ul>
+  </div>
+
+  <div class="box delegate">
+    <div class="box-header">
+      <span>Urgent, Not Important</span>
+      <details>
+        <summary>!</summary>
+        <p>Interruptions and requests. Delegate or minimize whenever possible.</p>
+      </details>
+    </div>
+    <input type="text" placeholder="Add a task..." class="taskInput" />
+    <button onclick="addTask(this)">Add</button>
+    <ul class="taskList"></ul>
+  </div>
+
+  <div class="box eliminate">
+    <div class="box-header">
+      <span>Not Urgent & Not Important</span>
+      <details>
+        <summary>!</summary>
+        <p>Low-value activities. Eliminate or strictly limit.</p>
+      </details>
+    </div>
+    <input type="text" placeholder="Add a task..." class="taskInput" />
+    <button onclick="addTask(this)">Add</button>
+    <ul class="taskList"></ul>
+  </div>
+
+</div>
+
+<script>
+let globalTaskCount = 0;
+
+function addTask(button) {
+  const box = button.parentElement;
+  const input = box.querySelector(".taskInput");
+  const ul = box.querySelector(".taskList");
+  const value = input.value.trim();
+
+  if (!value) {
+    alert("Task cannot be empty!");
+    return;
+  }
+
+  globalTaskCount++;
+
+  const li = document.createElement("li");
+
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.addEventListener("change", () => {
+    span.classList.toggle("completed");
+  });
+
+  const span = document.createElement("span");
+  span.textContent = globalTaskCount + ". " + value;
+  span.classList.add("task-text");
+
+  const deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "Delete";
+  deleteBtn.className = "delete-btn";
+  deleteBtn.addEventListener("click", () => {
+    ul.removeChild(li);
+  });
+
+  li.appendChild(checkbox);
+  li.appendChild(span);
+  li.appendChild(deleteBtn);
+  ul.appendChild(li);
+
+  input.value = "";
+  input.focus();
+}
+
+const hamburger = document.querySelector(".hamburger");
+const nav = document.getElementById("navMenu");
+
+hamburger.addEventListener("click", () => {
+  if (nav.style.display === "flex") {
+    nav.style.display = "none";
+  } else {
+    nav.style.display = "flex";
+  }
+});
+</script>
+
+<div class="hamburger" onclick="toggleMenu()">☰</div>
+<nav id="navMenu" class="nav-hidden">
+  <a href="home.html">Eisenhower Matrix</a>
+  <a href="dscr.html">Discribtion</a>
+  <a href="about.html">About</a>
+  <a href="contnt.html">Contact</a>
+  <a href="singin.html">loging</a>
+  <a href="singup.html">singin</a>
+</nav>
+
+
+</body>
+<script>
+function toggleMenu() {
+  const nav = document.getElementById("navMenu");
+  if (nav.style.display === "flex") {
+    nav.style.display = "none";
+  } else {
+    nav.style.display = "flex";
+  }
+}
+</script>
+
+</html>

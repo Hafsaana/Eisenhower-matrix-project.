@@ -1,0 +1,123 @@
+<script>
+function toggleMenu() {
+  const nav = document.getElementById("navMenu");
+  if (nav.style.display === "flex") {
+    nav.style.display = "none";
+  } else {
+    nav.style.display = "flex";
+  }
+}
+</script>
+
+<div class="hamburger" onclick="toggleMenu()">☰</div>
+<nav id="navMenu" class="nav-hidden">
+  <a href="home.html">Eisenhower Matrix</a>
+  <a href="dscr.html">Discribtion</a>
+  <a href="about.html">About</a>
+  <a href="contnt.html">Contact</a>
+  <a href="singin.html">loging</a>
+  <a href="singup.html">singin</a>
+</nav>
+
+
+  <title>Contact & Project Source</title>
+
+  <style>
+    .hamburger {
+  font-size: 2em;
+  cursor: pointer;
+  user-select: none;
+  position: fixed;
+  top: 15px;
+  right: 20px;
+  z-index: 1000;
+}
+
+
+.nav-hidden {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 200px;
+  height: 100vh;
+  background-color: #f4f6f8;
+  padding: 60px 20px;
+  box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+  flex-direction: column;
+}
+
+nav a {
+  display: block;
+  margin: 15px 0;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background-color: #a1b5ca;
+      color: #1f2933;
+      margin: 0;
+      padding: 40px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    section {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    p {
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+
+    a {
+      color: #0a52ec;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+
+  <script>
+    if (!localStorage.getItem("visited")) {
+      window.location.replace("index.html");
+    }
+  </script>
+</head>
+
+<body>
+
+<section>
+  <h1>Contact & Project Source</h1>
+
+  <p>
+    This project was designed and developed by <strong>Hafsa Hassan Daahir</strong>.
+    It is part of <strong>Web Development Fundamentals</strong> course at 
+    <strong><a href="https://www.just.edu.so/" target="_blank">Jamhuuriya University</a></strong>.
+  </p>
+
+  <p>
+    For any inquiries, you can contact via email: 
+    <a href="xafsaxassan65@gmail.com"> <br>xafsa Xassan Daahir</a>
+  </p>
+
+</section>
+
+</body>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<style>
+.hamburger { font-size: 2em; cursor: pointer; user-select: none; position: fixed; top: 15px; right: 20px; z-index: 1000; }
+.nav-hidden { display: none; position: fixed; top: 0; right: 0; width: 200px; height: 100vh; background-color: #152432; padding: 60px 20px; box-shadow: -2px 0 10px rgba(0,0,0,0.2); flex-direction: column; }
+nav a { display: block; margin: 15px 0; color: #2563eb; text-decoration: none; font-weight: bold; }
+nav a:hover { text-decoration: underline; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #2d81d6; display: flex; justify-content: center; align-items: center; height: 100vh; }
+.card { background: #3ab900; padding: 30px; width: 320px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+h2 { text-align: center; color: #0952f0; margin-bottom: 20px; }
+.form-group { margin-bottom: 15px; }
+label { display: block; margin-bottom: 5px; font-weight: 600; }
+input { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; }
+button { width: 100%; padding: 10px; background: #2563eb; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+button:hover { background: #1e4fd6; }
+.feedback { margin-top: 15px; text-align: center; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="hamburger" onclick="toggleMenu()">☰</div>
+<nav id="navMenu" class="nav-hidden">
+  <a href="home.html">Eisenhower Matrix</a>
+  <a href="dscr.html">Discribtion</a>
+  <a href="about.html">About</a>
+  <a href="contnt.html">Contact</a>
+  <a href="singin.html">Login</a>
+  <a href="singup.html">Signup</a>
+</nav>
+
+<div class="card">
+  <h2>Login</h2>
+  <div class="form-group">
+    <label for="username">Full Name</label>
+    <input type="text" id="username" placeholder="Amina Hassan">
+  </div>
+  <div class="form-group">
+    <label for="password">Password</label>
+    <input type="password" id="password" placeholder="********">
+  </div>
+  <button onclick="loginUser()">Login</button>
+  <div id="loginFeedback" class="feedback"></div>
+</div>
+
+<script>
+function toggleMenu() {
+  const nav = document.getElementById("navMenu");
+  nav.style.display = nav.style.display === "flex" ? "none" : "flex";
+}
+
+function loginUser() {
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+  const feedback = document.getElementById("loginFeedback");
+
+  const nameRegex = /^[A-Za-z ]+$/;
+  const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+  const savedUser = localStorage.getItem("userName");
+  const savedPass = localStorage.getItem("userPassword");
+
+  if (!username || !password) {
+    feedback.textContent = "Please fill in all fields.";
+    feedback.style.color = "red";
+    return;
+  }
+
+  if (!nameRegex.test(username)) {
+    feedback.textContent = "Name must contain letters and spaces only.";
+    feedback.style.color = "red";
+    return;
+  }
+
+  if (!passRegex.test(password)) {
+    feedback.textContent = "Password must be 8+ chars, with uppercase, lowercase, number & special char.";
+    feedback.style.color = "red";
+    return;
+  }
+
+  if (username === savedUser && password === savedPass) {
+    localStorage.setItem("loggedIn", "true");
+    window.location.href = "home.html";
+  } else {
+    feedback.textContent = "Incorrect name or password.";
+    feedback.style.color = "red";
+  }
+}
+</script>
+
+</body>
+</html>

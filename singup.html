@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup</title>
+<style>
+.hamburger { font-size: 2em; cursor: pointer; user-select: none; position: fixed; top: 15px; right: 20px; z-index: 1000; }
+.nav-hidden { display: none; position: fixed; top: 0; right: 0; width: 200px; height: 100vh; background-color: #f4f6f8; padding: 60px 20px; box-shadow: -2px 0 10px rgba(0,0,0,0.2); flex-direction: column; }
+nav a { display: block; margin: 15px 0; color: #2563eb; text-decoration: none; font-weight: bold; }
+nav a:hover { text-decoration: underline; }
+body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background-color: #a2c8ef; color: #1f2933; margin: 0; padding: 40px; }
+.card { background: #f3eaea; padding: 30px; width: 320px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); margin: auto; }
+.form-group { margin-bottom: 15px; }
+label { display: block; margin-bottom: 5px; font-weight: 600; }
+input { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; }
+button { width: 100%; padding: 10px; background: #2563eb; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; margin-top: 10px; }
+button:hover { background: #1e4fd6; }
+.feedback { margin-top: 15px; text-align: center; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="hamburger" onclick="toggleMenu()">☰</div>
+<nav id="navMenu" class="nav-hidden">
+  <a href="home.html">Eisenhower Matrix</a>
+  <a href="dscr.html">Discribtion</a>
+  <a href="about.html">About</a>
+  <a href="contnt.html">Contact</a>
+  <a href="singin.html">Login</a>
+  <a href="singup.html">Signup</a>
+</nav>
+
+<div class="card">
+  <h2>User Registration</h2>
+  <div class="form-group">
+    <label for="signupName">Full Name</label>
+    <input type="text" id="signupName" placeholder="Example: Amina Hassan">
+  </div>
+  <div class="form-group">
+    <label for="signupEmail">Email Address</label>
+    <input type="email" id="signupEmail" placeholder="example@email.com">
+  </div>
+  <div class="form-group">
+    <label for="signupPassword">Password</label>
+    <input type="password" id="signupPassword" placeholder="Create a strong password">
+  </div>
+  <div class="form-group">
+    <label for="confirmPassword">Confirm Password</label>
+    <input type="password" id="confirmPassword" placeholder="Re-enter password">
+  </div>
+  <button onclick="registerUser()">Create Account</button>
+  <div id="signupFeedback" class="feedback"></div>
+</div>
+
+<script>
+function toggleMenu() {
+  const nav = document.getElementById("navMenu");
+  nav.style.display = nav.style.display === "flex" ? "none" : "flex";
+}
+function registerUser() {
+  const name = document.getElementById("signupName").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+  const feedback = document.getElementById("signupFeedback");
+
+  const nameRegex = /^[A-Za-z ]+$/;
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+  if (!name || !email || !password) {
+    feedback.textContent = "Please fill all fields.";
+    feedback.style.color = "red";
+    return;
+  }
+
+  if (!nameRegex.test(name)) {
+    feedback.textContent = "Name must contain letters and spaces only.";
+    feedback.style.color = "red";
+    return;
+  }
+
+  if (!emailRegex.test(email)) {
+    feedback.textContent = "Please enter a valid email address.";
+    feedback.style.color = "red";
+    return;
+  }
+
+  if (!passRegex.test(password)) {
+    feedback.textContent = "Password must be 8+ chars, with uppercase, lowercase, number & special char.";
+    feedback.style.color = "red";
+    return;
+  }
+
+  if (password !== confirm) {
+    feedback.textContent = "Passwords do not match.";
+    feedback.style.color = "red";
+    return;
+  }
+
+  localStorage.setItem("userName", name);
+  localStorage.setItem("userEmail", email);
+  localStorage.setItem("userPassword", password);
+  feedback.textContent = "Account created successfully!";
+  feedback.style.color = "green";
+
+  setTimeout(() => {
+    window.location.href = "singin.html";
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
